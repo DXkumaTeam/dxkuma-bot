@@ -59,7 +59,7 @@
 ## 已知契约差异（渲染器待改）
 
 - `RecordCardData.extraInfo` 已放宽为 `number`（b27b215），fit 等级差/标准差小数可正常发送。
-- 九端点 schema 已入 openapi，但渲染实现尚未落地，调用返回 501；`check-report` 落地前 `科技含量` 恒走 markdown 摘要。
+- 九端点 schema 已入 openapi；`setting-picker`、`gallery-caption`、`cover-crop` 已实现（200 JPEG，坏图降级占位块），其余六端点仍返回 501；`check-report` 落地前 `科技含量` 恒走 markdown 摘要。
 
 ## 场景能力
 

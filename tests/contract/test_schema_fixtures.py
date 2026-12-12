@@ -172,6 +172,16 @@ def test_setting_picker() -> None:
     )
 
 
+def test_setting_picker_max_items() -> None:
+    items = [
+        {"id": str(i), "name": f"框{i}", "url": f"https://example.com/{i}.png"}
+        for i in range(25)
+    ]
+    _validator("SettingPickerData").validate(
+        _wire(settings.picker_data("plate", "23", items))
+    )
+
+
 def test_gallery_caption() -> None:
     _validator("GalleryCaptionData").validate(
         _wire(
