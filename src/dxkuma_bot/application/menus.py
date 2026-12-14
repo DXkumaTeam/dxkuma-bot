@@ -133,8 +133,6 @@ async def open_page(ctx: Ctx, page_id: str) -> None:
         return
     rows = buttons_for(ctx, page)
     body = f"**{escape_markdown(page.title)}**"
-    if ctx.display_name:
-        body += "\r\n\r\n" + escape_markdown(f"{ctx.display_name}，想做什么mai~")
     await ctx.send.send(markdown=body, keyboard_rows=rows, at_sender=True)
     hook = open_handlers.get(page.id)
     if hook is not None:
@@ -166,7 +164,4 @@ async def open_root(ctx: Ctx) -> None:
         logger.warning("静态帮助图发送失败", exc_info=True)
         body = escape_markdown(page.title)
     body += "\r\n\r\n" + _version_banner()
-    body += "\r\n点击 https://www.dxkuma.bot/ 获取更多信息mai~"
-    if ctx.display_name:
-        body += "\r\n\r\n" + escape_markdown(f"{ctx.display_name}，想做什么mai~")
     await ctx.send.send(markdown=body, keyboard_rows=rows, at_sender=True)

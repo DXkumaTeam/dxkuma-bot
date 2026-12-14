@@ -7,7 +7,14 @@ from nonebot_plugin_uninfo import Uninfo
 
 from dxkuma_bot.adapters.db import models as models
 from dxkuma_bot.application import actions, commands, menus
-from dxkuma_bot.application.registry import Button, Entry, MenuPage, Scene, registry
+from dxkuma_bot.application.registry import (
+    Button,
+    ButtonKind,
+    Entry,
+    MenuPage,
+    Scene,
+    registry,
+)
 
 
 def _register_root_pages() -> None:
@@ -31,6 +38,12 @@ def _register_root_pages() -> None:
                 Button(action="open", label="设置", args={"page": "page.settings"}),
                 Button(action="open", label="信息", args={"page": "page.info"}),
                 Button(action="enter", label="绑定", enter_text="绑定"),
+                Button(
+                    kind=ButtonKind.LINK,
+                    action="link",
+                    label="官网",
+                    url="https://www.dxkuma.bot/",
+                ),
             ),
         )
     )
@@ -49,6 +62,12 @@ def _register_root_pages() -> None:
                 Button(action="enter", label="绑定", enter_text="绑定"),
                 Button(action="open", label="设置", args={"page": "page.settings"}),
                 Button(action="open", label="信息", args={"page": "page.info"}),
+                Button(
+                    kind=ButtonKind.LINK,
+                    action="link",
+                    label="官网",
+                    url="https://www.dxkuma.bot/",
+                ),
             ),
         )
     )

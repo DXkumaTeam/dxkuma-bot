@@ -264,6 +264,8 @@ class SendContext:
         if card is not None:
             return await self._send_card(card, keyboard_rows)
         body = markdown if markdown is not None else escape_markdown(text or "")
+        if at_sender and self.openid and body:
+            body = " " + body
         inline_used = False
         extra: QQMessage | None = None
         if image is not None:
