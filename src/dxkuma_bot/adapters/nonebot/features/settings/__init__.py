@@ -357,18 +357,25 @@ def _page(page_id: str, parent: str, scene: Scene) -> MenuPage:
                 label="头像",
                 enter_text="头像",
             ),
-            Button(action="toggle_rating_tj", label="定数分析开关"),
+            Button(action="toggle_rating_tj", label="定数分析开关", short="定数"),
             Button(action="toggle_allow_other", label="代查开关"),
-            Button(action="source", label="换源：落雪", args={"source": "lxns"}),
+            Button(
+                action="source",
+                label="换源：落雪",
+                short="落雪",
+                args={"source": "lxns"},
+            ),
             Button(
                 action="source",
                 label="换源：水鱼",
+                short="水鱼",
                 args={"source": "diving-fish"},
             ),
             Button(
                 kind=ButtonKind.ENTER,
                 action="enter",
                 label="绑定落雪令牌",
+                short="绑定",
                 enter_text="绑定落雪 ",
             ),
             Button(

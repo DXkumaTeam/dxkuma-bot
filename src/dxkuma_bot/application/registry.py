@@ -35,6 +35,7 @@ class Param:
 class Button:
     action: str
     label: str
+    short: str | None = None
     kind: ButtonKind = ButtonKind.ACTION
     enter_text: str | None = None
     url: str | None = None

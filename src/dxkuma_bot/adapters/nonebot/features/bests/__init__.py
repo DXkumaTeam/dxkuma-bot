@@ -770,7 +770,9 @@ registry.page(
             Button(action="enter", label="FC50", enter_text="fc50 "),
             Button(action="enter", label="偷师 50", enter_text="cf50 "),
             Button(action="enter", label="合作 50", enter_text="co50 "),
-            Button(action="enter", label="标准差 B50", enter_text="fd50 "),
+            Button(
+                action="enter", label="标准差 B50", short="标准", enter_text="fd50 "
+            ),
             Button(action="enter", label="全最佳", enter_text="all50 "),
             Button(action="enter", label="理论值50", enter_text="rr50 "),
             Button(action="enter", label="寸止 B50", enter_text="sun50 "),
@@ -783,7 +785,9 @@ registry.page(
         id="page.maimai.list",
         title="成绩表",
         buttons=(
-            Button(action="enter", label="按等级/版本", enter_text="list "),
+            Button(
+                action="enter", label="按等级/版本", short="等级", enter_text="list "
+            ),
             Button(action="enter", label="星星表", enter_text="xx表 "),
             Button(action="enter", label="评级表", enter_text="ra表 "),
             Button(action="enter", label="AP 表", enter_text="ap表 "),
