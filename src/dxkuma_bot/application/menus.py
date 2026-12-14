@@ -90,7 +90,7 @@ def _layout(buttons: list[Button]) -> tuple[list[str], int]:
 def _to_button(ctx: Ctx, page: MenuPage, button: Button, label: str) -> object:
     if button.kind == ButtonKind.LINK and button.url:
         return link_button(label, button.url)
-    if button.kind == ButtonKind.ENTER and button.enter_text:
+    if button.enter_text:
         return enter_button(label, prefix_for(ctx.scene) + button.enter_text)
     payload = Payload.create(
         scene=ctx.scene,

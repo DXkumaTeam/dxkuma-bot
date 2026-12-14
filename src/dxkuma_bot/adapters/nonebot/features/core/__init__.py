@@ -118,9 +118,11 @@ async def _on_interaction(
     bot: Bot, event: InteractionCreateEvent, session: Uninfo
 ) -> None:
     button_id = event.data.resolved.button_id
-    if not button_id or not button_id.startswith("menu:"):
+    if not button_id:
         return
     await bot.put_interaction(interaction_id=event.id, code=0)
+    if not button_id.startswith("menu:"):
+        return
     ctx = await commands.build_ctx(bot, session, event)
     try:
         await actions.handle_button(ctx, button_id)

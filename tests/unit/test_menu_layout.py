@@ -72,6 +72,17 @@ def test_four_columns_allows_three_chars() -> None:
     assert _rows(16, "长长长") == [4, 4, 4, 4]
 
 
+def test_enter_text_renders_enter_button_without_explicit_kind() -> None:
+    page = MenuPage(
+        id="page.test",
+        title="测试",
+        buttons=(Button(action="enter", label="B50", enter_text="b50 "),),
+    )
+    button = buttons_for(_ctx(), page)[0][0]
+    assert button.action.type == 2
+    assert button.id.endswith("b50 ")
+
+
 def test_fit_respects_display_width() -> None:
     assert _fit("随机迪拉熊", 8) == "随机迪拉"
     assert _fit("AB", 8) == "AB"
