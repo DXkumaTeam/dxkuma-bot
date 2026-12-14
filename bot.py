@@ -10,7 +10,7 @@ from nonebot.adapters.qq import Adapter as QQAdapter
 from dxkuma_bot.config import settings
 
 nonebot.init(
-    driver="~fastapi+~httpx2",
+    driver="~fastapi+~httpx2+~websockets",
     host=settings.host,
     port=settings.port,
     log_level=settings.log_level,

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import unicodedata
+
 from nonebot import get_driver
 from nonebot.adapters.qq import Bot
 from nonebot.adapters.qq.models import Menu, MenuItem
@@ -134,10 +136,27 @@ async def _health_button(ctx, payload) -> None:  # type: ignore[no-untyped-def]
     await _health(ctx, {})
 
 
+def _menu_name(text: str) -> str:
+    """QQ 菜单显示宽度最多 10，全角字符按 2 计。"""
+    width = 0
+    name = ""
+    for char in text:
+        size = 2 if unicodedata.east_asian_width(char) in "WF" else 1
+        if width + size > 10:
+            break
+        name += char
+        width += size
+    return name
+
+
 @get_driver().on_bot_connect
 async def _register_panel(bot: Bot) -> None:
     items: list[MenuItem] = [
-        MenuItem(name=e.title, type="send_message", send_message=f"dlx{e.panel_text}")
+        MenuItem(
+            name=_menu_name(e.title),
+            type="send_message",
+            send_message=f"dlx{e.panel_text}",
+        )
         for e in registry.entries()
         if e.panel and e.panel_text
     ]

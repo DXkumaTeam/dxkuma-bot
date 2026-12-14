@@ -1,7 +1,7 @@
 import nonebot
 
 nonebot.init(
-    driver="~fastapi+~httpx2",
+    driver="~fastapi+~httpx2+~websockets",
     sqlalchemy_database_url="sqlite+aiosqlite:///:memory:",
     environment="test",
     alembic_startup_check=False,

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import orjson
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,7 +14,7 @@ class Settings(BaseSettings):
     command_start: str = "迪拉熊,dlx,/"
 
     qq_is_sandbox: bool = False
-    qq_bots_json: str = "[]"
+    qq_bots_json: str = Field("[]", validation_alias="QQ_BOTS")
 
     sqlalchemy_database_url: str = "sqlite+aiosqlite:///./dxkuma.db"
 
@@ -44,7 +45,10 @@ class Settings(BaseSettings):
 
     @property
     def command_start_set(self) -> set[str]:
-        return {s for s in self.command_start.split(",") if s}
+        raw = self.command_start.strip()
+        if raw.startswith("["):
+            return set(orjson.loads(raw))
+        return {s for s in raw.split(",") if s}
 
     def qq_bots(self) -> list[dict]:
         return orjson.loads(self.qq_bots_json)
