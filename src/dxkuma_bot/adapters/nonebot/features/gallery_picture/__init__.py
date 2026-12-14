@@ -17,7 +17,6 @@ from dxkuma_bot.adapters.storage import (
 from dxkuma_bot.application import commands
 from dxkuma_bot.application.payload import Payload
 from dxkuma_bot.application.registry import Entry, Scene
-from dxkuma_bot.config import settings
 
 from . import helpers
 
@@ -72,10 +71,6 @@ async def _random_picture(ctx, params) -> None:  # type: ignore[no-untyped-def]
     if re.search(r"(?:色图|涩图|st|nsfw)", text, re.IGNORECASE):
         count_type = "nsfw"
         path = helpers.NSFW_DIR
-
-    if count_type == "nsfw" and not settings.nsfw_allowed:
-        await helpers.send_sticker(ctx, "迪拉熊不准你看！", "block.png")
-        return
 
     content = await asyncio.to_thread(_pick_picture, path)
     if content is None:

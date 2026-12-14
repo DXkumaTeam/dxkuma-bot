@@ -40,9 +40,6 @@ class Settings(BaseSettings):
         "https://www.diving-fish.com/api/maimaidxprober/chart_stats"
     )
 
-    dev_group_openid: str = ""
-    special_group_openid: str = ""
-    nsfw_allowed: bool = True
     timezone: str = "Asia/Shanghai"
 
     @property

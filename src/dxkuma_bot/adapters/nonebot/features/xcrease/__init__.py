@@ -24,7 +24,6 @@ from dxkuma_bot.adapters.nonebot.send import (
     scaled_size,
 )
 from dxkuma_bot.adapters.storage import MediaUnavailable, static_image_url
-from dxkuma_bot.config import settings
 
 from ..gallery_picture import helpers
 
@@ -79,12 +78,6 @@ def _rule(event_type: type[Event]):
     return Rule(_check)
 
 
-def _special(event: Event) -> bool:
-    group = getattr(event, "group_openid", None)
-    special = settings.special_group_openid
-    return bool(special and group == special)
-
-
 _join = on_notice(rule=_rule(GroupMemberAddEvent), priority=1)
 _leave = on_notice(rule=_rule(GroupMemberRemoveEvent), priority=1)
 _added = on_notice(rule=_rule(GroupAddRobotEvent), priority=1)
@@ -97,14 +90,9 @@ async def _on_join(bot: Bot, event: GroupMemberAddEvent) -> None:
         return
     name = await _stored_name(event.get_user_id())
     who = f"{name}" if name else ""
-    if _special(event):
-        prefix = "恭喜"
-        suffix = f"{who}发现了迪拉熊宝藏地带，发送“dlxhelp”试一下吧~"
-    else:
-        prefix = "欢迎"
-        suffix = f"{who}加入本群，发送“dlxhelp”和迪拉熊一起玩吧~"
+    text = f"欢迎{who}加入本群，发送“dlxhelp”和迪拉熊一起玩吧~"
     ctx = _ctx_for(bot, event)
-    markdown = await _with_sticker(prefix + suffix, "welcome.png")
+    markdown = await _with_sticker(text, "welcome.png")
     with contextlib.suppress(NoneBotException):
         await ctx.send.send(markdown=markdown)
 
@@ -115,11 +103,7 @@ async def _on_leave(bot: Bot, event: GroupMemberRemoveEvent) -> None:
         return
     name = await _stored_name(event.get_user_id())
     who = f"{name}" if name else ""
-    text = (
-        f"很遗憾，{who}离开了迪拉熊的小窝TAT"
-        if _special(event)
-        else f"{who}离开了迪拉熊TAT"
-    )
+    text = f"{who}离开了迪拉熊TAT"
     ctx = _ctx_for(bot, event)
     markdown = await _with_sticker(text, "bye.png")
     with contextlib.suppress(NoneBotException, RuntimeError):
