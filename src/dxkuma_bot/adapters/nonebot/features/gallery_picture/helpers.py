@@ -50,7 +50,7 @@ _PREFIX = (
 )
 
 PICTURE_TEXT = re.compile(
-    _PREFIX + r"(?:随机)?(?:迪拉熊|dlx)(?:色图|涩图|st|nsfw)?$",
+    _PREFIX + r"(?:随机)?(?:迪拉熊|dlx)$",
     re.IGNORECASE,
 )
 PICTURE_PINYIN = re.compile(

@@ -21,11 +21,8 @@ from . import helpers
 
 RAND_PIC = Entry(
     id="gallery.picture",
-    title="随机迪拉熊色图",
-    aliases=(
-        r"(?:随机)?(?:迪拉熊|dlx)(?:色图|涩图|st|nsfw)?",
-        r"(?:色图|涩图|st|nsfw)?",
-    ),
+    title="随机迪拉熊",
+    aliases=(r"(?:随机)?(?:迪拉熊|dlx)",),
     scenes=frozenset({Scene.GROUP}),
     bypass_prefix=True,
     panel=True,

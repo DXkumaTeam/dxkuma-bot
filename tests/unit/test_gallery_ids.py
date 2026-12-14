@@ -18,14 +18,14 @@ def test_item_id_changes_with_content() -> None:
 
 def test_picture_text_accepts_aliases_and_prefixes() -> None:
     assert helpers.picture_text_ok("随机迪拉熊")
-    assert helpers.picture_text_ok("迪拉熊色图")
-    assert helpers.picture_text_ok("dlx涩图")
-    assert helpers.picture_text_ok("/随机dlxst")
+    assert helpers.picture_text_ok("dlx")
+    assert helpers.picture_text_ok("/dlx")
+    assert helpers.picture_text_ok("/随机dlx")
     assert helpers.picture_text_ok("迪拉熊")
 
 
 def test_picture_text_rejects_unrelated() -> None:
-    assert not helpers.picture_text_ok("色图")
+    assert not helpers.picture_text_ok("随机")
     assert not helpers.picture_text_ok("随机迪拉熊视频")
     assert not helpers.picture_text_ok("/")
 
@@ -33,12 +33,12 @@ def test_picture_text_rejects_unrelated() -> None:
 def test_video_text() -> None:
     assert helpers.video_text_ok("随机迪拉熊视频")
     assert helpers.video_text_ok("dlx视频")
-    assert not helpers.video_text_ok("随机迪拉熊色图")
+    assert not helpers.video_text_ok("随机迪拉熊")
 
 
 def test_pinyin_gate_is_pronunciation() -> None:
-    assert helpers.pinyin_matches("随机迪拉熊色图", helpers.PICTURE_PINYIN)
-    assert helpers.pinyin_matches("迪拉熊涩图", helpers.PICTURE_PINYIN)
+    assert helpers.pinyin_matches("随机滴蜡熊", helpers.PICTURE_PINYIN)
+    assert helpers.pinyin_matches("滴蜡熊", helpers.PICTURE_PINYIN)
     assert not helpers.pinyin_matches("迪拉熊视频", helpers.PICTURE_PINYIN)
 
 

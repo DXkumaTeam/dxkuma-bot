@@ -43,7 +43,7 @@ def test_long_label_downgrades_and_balances() -> None:
 
 
 def test_many_labels_stay_within_five_rows() -> None:
-    rows = _rows(24, "随机迪拉熊色图")
+    rows = _rows(24, "随机迪拉熊")
     assert len(rows) <= 5
     assert sum(rows) == 24
 
@@ -54,7 +54,7 @@ def test_short_label_is_used_and_truncated() -> None:
         title="测试",
         buttons=(
             Button(action="open", label="标准差 B50", short="标准"),
-            Button(action="open", label="随机迪拉熊色图"),
+            Button(action="open", label="随机迪拉熊"),
             Button(action="open", label="按"),
         ),
     )
@@ -73,5 +73,5 @@ def test_four_columns_allows_three_chars() -> None:
 
 
 def test_fit_respects_display_width() -> None:
-    assert _fit("随机迪拉熊色图", 8) == "随机迪拉"
+    assert _fit("随机迪拉熊", 8) == "随机迪拉"
     assert _fit("AB", 8) == "AB"
