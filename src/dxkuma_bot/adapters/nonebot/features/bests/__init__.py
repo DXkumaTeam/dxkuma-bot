@@ -14,7 +14,7 @@ from dxkuma_bot.adapters.db import repo
 from dxkuma_bot.adapters.db.repo import session_scope
 from dxkuma_bot.adapters.http import maimai_data
 from dxkuma_bot.adapters.http.lemonkuma import ConsentRequired, LemonError, lemon_client
-from dxkuma_bot.application import commands, menus
+from dxkuma_bot.application import commands
 from dxkuma_bot.application.registry import (
     Button,
     Entry,
@@ -737,7 +737,6 @@ registry.page(
             Button(action="open", label="成绩表", args={"page": "page.maimai.list"}),
             Button(action="open", label="乐曲工具", args={"page": "page.maimai.music"}),
             Button(action="enter", label="科技含量", enter_text="科技含量"),
-            menus.nav_button("返回", "root.group"),
         ),
     )
 )
@@ -752,7 +751,6 @@ registry.page(
             Button(action="open", label="成绩表", args={"page": "page.maimai.list"}),
             Button(action="open", label="乐曲工具", args={"page": "page.maimai.music"}),
             Button(action="enter", label="科技含量", enter_text="科技含量"),
-            menus.nav_button("返回", "root.c2c"),
         ),
     )
 )
@@ -777,7 +775,6 @@ registry.page(
             Button(action="enter", label="理论值50", enter_text="rr50 "),
             Button(action="enter", label="寸止 B50", enter_text="sun50 "),
             Button(action="enter", label="锁血 B50", enter_text="suo50 "),
-            menus.nav_button("返回", "page.maimai"),
         ),
     )
 )
@@ -793,7 +790,6 @@ registry.page(
             Button(action="enter", label="FC 表", enter_text="fc表 "),
             Button(action="enter", label="寸止表", enter_text="sunlist "),
             Button(action="enter", label="锁血表", enter_text="suolist "),
-            menus.nav_button("返回", "page.maimai"),
         ),
     )
 )
@@ -809,7 +805,6 @@ registry.page(
             Button(action="enter", label="理论值表", enter_text="achv "),
             Button(action="enter", label="点歌", enter_text="req "),
             Button(action="enter", label="查看别名", enter_text="alias "),
-            menus.nav_button("返回", "page.maimai"),
         ),
     )
 )

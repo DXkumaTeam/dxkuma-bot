@@ -54,7 +54,6 @@ registry.page(
             Button(action="rankth", label="我的排名"),
             Button(action="end", label="结束", style=3, modal="确定要结束本局猜歌吗？"),
             Button(action="enter", label="开字母", enter_text="开"),
-            menus.nav_button("返回", "root.group"),
         ),
     )
 )

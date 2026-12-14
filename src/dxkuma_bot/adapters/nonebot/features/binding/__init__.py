@@ -15,7 +15,7 @@ from dxkuma_bot.adapters.db import repo
 from dxkuma_bot.adapters.db.models import BootstrapToken
 from dxkuma_bot.adapters.db.repo import session_scope
 from dxkuma_bot.adapters.http.lemonkuma import lemon_client
-from dxkuma_bot.application import actions, commands, menus
+from dxkuma_bot.application import actions, commands
 from dxkuma_bot.application.registry import Button, Entry, MenuPage, Param, registry
 from dxkuma_bot.config import settings
 
@@ -30,7 +30,6 @@ registry.page(
             Button(action="enter", label="开始绑定", enter_text="绑定"),
             Button(action="enter", label="解除绑定", enter_text="解绑"),
             Button(action="status", label="绑定状态"),
-            menus.nav_button("返回", "page.settings"),
         ),
     )
 )

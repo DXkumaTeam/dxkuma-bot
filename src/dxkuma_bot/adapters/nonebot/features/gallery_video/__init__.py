@@ -11,7 +11,7 @@ from dxkuma_bot.adapters.nonebot.send import (
     image_line,
     link_button,
 )
-from dxkuma_bot.application import commands, menus
+from dxkuma_bot.application import commands
 from dxkuma_bot.application.registry import (
     Button,
     ButtonKind,
@@ -55,7 +55,6 @@ registry_page = MenuPage(
             label="来段视频",
             enter_text="随机迪拉熊视频",
         ),
-        menus.nav_button("返回", "root.group"),
     ),
 )
 

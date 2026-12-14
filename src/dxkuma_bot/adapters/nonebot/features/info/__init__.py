@@ -20,7 +20,6 @@ registry.page(
             Button(action="open", label="指令大全", args={"page": "page.help"}),
             Button(action="open", label="关于", args={"page": "page.about"}),
             Button(action="open", label="管理", args={"page": "page.admin"}),
-            menus.nav_button("返回", "root.group"),
         ),
     )
 )
@@ -33,7 +32,6 @@ registry.page(
         buttons=(
             Button(action="open", label="指令大全", args={"page": "page.help"}),
             Button(action="open", label="关于", args={"page": "page.about"}),
-            menus.nav_button("返回", "root.c2c"),
         ),
     )
 )
@@ -41,17 +39,14 @@ registry.page(
     MenuPage(
         id="page.about",
         title="迪拉熊",
-        buttons=(menus.nav_button("返回", "page.info"),),
+        buttons=(),
     )
 )
 registry.page(
     MenuPage(
         id="page.admin",
         title="管理",
-        buttons=(
-            Button(action="health", label="服务健康"),
-            menus.nav_button("返回", "page.info"),
-        ),
+        buttons=(Button(action="health", label="服务健康"),),
     )
 )
 
@@ -62,7 +57,6 @@ def _help_page() -> MenuPage:
         for e in registry.entries()
         if e.panel and e.panel_text
     ][:24]
-    buttons.append(menus.nav_button("返回", "page.info"))
     return MenuPage(id="page.help", title="指令大全", buttons=tuple(buttons))
 
 

@@ -383,7 +383,6 @@ def _page(page_id: str, parent: str, scene: Scene) -> MenuPage:
                 label="解绑",
                 enter_text="解绑",
             ),
-            menus.nav_button("返回", parent),
         ),
     )
 

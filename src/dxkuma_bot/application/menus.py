@@ -123,7 +123,3 @@ async def open_root(ctx: Ctx) -> None:
     if ctx.display_name:
         body += "\r\n" + escape_markdown(f"{ctx.display_name}，想做什么mai~")
     await ctx.send.send(markdown=body, keyboard_rows=rows, at_sender=True)
-
-
-def nav_button(label: str, page_id: str) -> Button:
-    return Button(action="open", label=label, args={"page": page_id})

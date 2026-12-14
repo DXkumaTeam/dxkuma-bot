@@ -67,7 +67,6 @@ registry.page(
             Button(action="enter", label="删除别名", enter_text="删除别名 "),
             Button(action="count.add", label="计数+1"),
             Button(action="count.sub", label="计数-1"),
-            menus.nav_button("返回", "root.group"),
         ),
     )
 )
