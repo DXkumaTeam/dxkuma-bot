@@ -4,7 +4,6 @@ import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 
-from dxkuma_bot.adapters.http.renderer import render_client
 from dxkuma_bot.adapters.nonebot.ctx import Ctx
 from dxkuma_bot.adapters.nonebot.features.gallery_picture import helpers
 from dxkuma_bot.adapters.nonebot.send import (
@@ -78,10 +77,6 @@ def buttons_for(ctx: Ctx, page: MenuPage) -> list[list]:
     return rows
 
 
-def poster_data(title: str, scene: str) -> dict:
-    return {"title": title, "scene": scene}
-
-
 async def open_page(ctx: Ctx, page_id: str) -> None:
     if ctx.scene == "c2c" and registry.page_by_id(f"{page_id}.c2c"):
         page_id = f"{page_id}.c2c"
@@ -90,16 +85,7 @@ async def open_page(ctx: Ctx, page_id: str) -> None:
         await ctx.send.text("找不到这个页面呢~")
         return
     rows = buttons_for(ctx, page)
-    try:
-        rendered = await render_client.render(
-            "menu-poster",
-            poster_data(page.title, ctx.scene),
-            cache_key=f"poster:{page.id}:{ctx.scene}",
-            scene=ctx.scene,
-        )
-        body = await inline_image(rendered.content, page.title)
-    except Exception:
-        body = escape_markdown(page.title)
+    body = escape_markdown(page.title)
     if ctx.display_name:
         body += "\r\n" + escape_markdown(f"{ctx.display_name}，想做什么mai~")
     await ctx.send.send(markdown=body, keyboard_rows=rows, at_sender=True)

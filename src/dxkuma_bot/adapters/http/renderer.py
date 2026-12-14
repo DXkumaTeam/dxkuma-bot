@@ -11,7 +11,7 @@ from httpx2 import AsyncClient, TimeoutException
 
 from dxkuma_bot.config import settings
 
-STABLE_TEMPLATES = frozenset({"menu-poster", "setting-picker"})
+STABLE_TEMPLATES = frozenset({"setting-picker"})
 ANIMATED_TEMPLATES = frozenset({"record-card", "score-list", "bests"})
 HEAVY_TEMPLATES = frozenset({"chart-sheet", "record-sheet", "theory-sheet"})
 

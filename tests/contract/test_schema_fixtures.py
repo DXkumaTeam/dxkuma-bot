@@ -23,7 +23,6 @@ from dxkuma_bot.adapters.nonebot.features import gallery_picture, settings, word
 from dxkuma_bot.adapters.nonebot.features import uptime as uptime_feature
 from dxkuma_bot.adapters.nonebot.features.queue import panel
 from dxkuma_bot.adapters.nonebot.features.wordle import game, rank
-from dxkuma_bot.application import menus
 
 FIXTURES = Path(os.environ.get("RENDER_FIXTURES", ""))
 pytestmark = pytest.mark.skipif(
@@ -159,10 +158,6 @@ def test_extra_info_decimal() -> None:
 
 def _wire(data: dict) -> dict:
     return orjson.loads(orjson.dumps(data))
-
-
-def test_menu_poster() -> None:
-    _validator("MenuPosterData").validate(_wire(menus.poster_data("主菜单", "group")))
 
 
 def test_setting_picker() -> None:

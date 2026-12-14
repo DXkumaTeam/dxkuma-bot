@@ -48,7 +48,7 @@ async def test_no_retry_on_not_implemented(renderer: RendererMock) -> None:
     renderer.faults.append(Fault(status=501, code="NOT_IMPLEMENTED"))
     client = client_for(renderer)
     with pytest.raises(RenderError) as exc:
-        await client.render("menu-poster", {})
+        await client.render("setting-picker", {})
     assert exc.value.code == "NOT_IMPLEMENTED"
     assert len(renderer.requests) == 1
 
@@ -56,7 +56,7 @@ async def test_no_retry_on_not_implemented(renderer: RendererMock) -> None:
 @pytest.mark.asyncio
 async def test_stable_cache(renderer: RendererMock) -> None:
     client = client_for(renderer)
-    first = await client.render("menu-poster", {}, cache_key="k")
-    second = await client.render("menu-poster", {}, cache_key="k")
+    first = await client.render("setting-picker", {}, cache_key="k")
+    second = await client.render("setting-picker", {}, cache_key="k")
     assert first.content == second.content
     assert len(renderer.requests) == 1

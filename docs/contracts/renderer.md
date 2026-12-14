@@ -18,7 +18,6 @@
 
 | 端点                      | 请求 schema          | 用途                       | 场景                 |
 | ------------------------- | -------------------- | -------------------------- | -------------------- |
-| `/render/menu-poster`     | `MenuPosterData`     | 主菜单/功能页海报          | 群 + C2C，缓存 10min |
 | `/render/setting-picker`  | `SettingPickerData`  | 姓名框/背景/头像选项拼图   | 两场景，缓存 10min   |
 | `/render/gallery-caption` | `GalleryCaptionData` | 图库缩略图 + 编号 + 点赞数 | 群                   |
 | `/render/queue-panel`     | `QueuePanelData`     | 机厅状态面板               | 群                   |
@@ -34,7 +33,6 @@
 
 精确 required/limits 已在渲染器 openapi 的 `components.schemas` 落定（b27b215），下列字段为 bot 侧会发送的全集；`tests/contract/test_schema_fixtures.py` 用实际 payload 校验。
 
-- `MenuPosterData`：`title`、`scene`（group|c2c）。
 - `SettingPickerData`：`kind`（frame|plate|icon）、`selected`、`items[{id,name,imageUrl}]`（≤25）。
 - `GalleryCaptionData`：`itemId`、`likeCount`、`thumbnailUrl`（≤500px JPEG data URI）、`nsfw`（已无 NSFW 图，恒 false）。
 - `QueuePanelData`：`arcadeName`、`count`、`updatedAt`、`members[{name}]`、可选 `lastAction{operator,before}`；扩展 `arcades[{name,count,actionTimes,aliases,lines[]}]`、`timezone`。
@@ -53,13 +51,13 @@
 - 超时按端点分级：新增快捷端点 3 秒；`chart-sheet`/`record-sheet`/`theory-sheet` 静帧 30 秒；`record-card`/`score-list`/`bests` 动画 180 秒（服务端 60/150 秒）。
 - 5xx/超时重试 1 次；4xx 不重试；`NOT_IMPLEMENTED` 虽为 501 也不重试（新端点未落地时省一轮超时）。
 - 仍失败 → 摘要降级：markdown 关键字段 + 「稍后重试」；不保留旧文本全路径。
-- 稳定图（menu-poster、setting-picker）内存缓存 10 分钟；动态图不缓存。
+- 稳定图（setting-picker）内存缓存 10 分钟；动态图不缓存。
 - 动画（B50 动态帧）失败按静帧端点再试一次。
 
 ## 已知契约差异（渲染器待改）
 
 - `RecordCardData.extraInfo` 已放宽为 `number`（b27b215），fit 等级差/标准差小数可正常发送。
-- 九端点均已实现（200 JPEG，坏图降级占位块）；`NOT_IMPLEMENTED` 降级逻辑保留，供部分部署或回归 mock 使用。
+- 八端点均已实现（200 JPEG，坏图降级占位块）；`NOT_IMPLEMENTED` 降级逻辑保留，供部分部署或回归 mock 使用。菜单页原拟用 `/render/menu-poster`，后渲染器删除该端点，菜单改发纯文本标题 + 键盘，主菜单用静态图。
 
 ## 场景能力
 
