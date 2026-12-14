@@ -33,7 +33,6 @@ from dxkuma_bot.config import settings
 RESOURCES = Path("resources")
 GALLERY = RESOURCES / "gallery"
 SFW_DIR = GALLERY / "sfw"
-NSFW_DIR = GALLERY / "nsfw"
 REACTIONS = RESOURCES / "reactions"
 POKE_EMOJIS = RESOURCES / "poke_emojis"
 

@@ -125,8 +125,7 @@ async def _roll(ctx, params) -> None:  # type: ignore[no-untyped-def]
 async def _cum(ctx, params) -> None:  # type: ignore[no-untyped-def]
     if ctx.group_id is None:
         return
-    nsfw = random.random() < 0.9
-    sticker = "cum_nsfw.png" if nsfw else "cum.png"
+    sticker = "cum.png"
     await helpers.send_sticker(ctx, "", sticker)
 
 

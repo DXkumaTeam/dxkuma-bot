@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import asyncio
 import random
-import re
 
 from dxkuma_bot.adapters.http.renderer import render_client
 from dxkuma_bot.adapters.nonebot.send import (
@@ -36,17 +35,17 @@ RAND_PIC = Entry(
 groups: dict[str, list] = {}
 
 
-def caption_data(item_id: str, like_count: int, thumbnail_url: str, nsfw: bool) -> dict:
+def caption_data(item_id: str, like_count: int, thumbnail_url: str) -> dict:
     return {
         "itemId": item_id,
         "likeCount": like_count,
         "thumbnailUrl": thumbnail_url,
-        "nsfw": nsfw,
+        "nsfw": False,
     }
 
 
-def _pick_picture(path) -> bytes | None:
-    files = helpers.list_pictures(path)
+def _pick_picture() -> bytes | None:
+    files = helpers.list_pictures(helpers.SFW_DIR)
     if not files:
         return None
     for _ in range(3):
@@ -66,13 +65,7 @@ async def _random_picture(ctx, params) -> None:  # type: ignore[no-untyped-def]
     if not helpers.pinyin_matches(text, helpers.PICTURE_PINYIN):
         return
 
-    count_type = "sfw"
-    path = helpers.SFW_DIR
-    if re.search(r"(?:色图|涩图|st|nsfw)", text, re.IGNORECASE):
-        count_type = "nsfw"
-        path = helpers.NSFW_DIR
-
-    content = await asyncio.to_thread(_pick_picture, path)
+    content = await asyncio.to_thread(_pick_picture)
     if content is None:
         await helpers.send_sticker(ctx, "迪拉熊不准你看！", "block.png")
         return
@@ -83,7 +76,7 @@ async def _random_picture(ctx, params) -> None:  # type: ignore[no-untyped-def]
         thumb = await asyncio.to_thread(thumbnail_data_url, content)
         rendered = await render_client.render(
             "gallery-caption",
-            caption_data(value, poll, thumb, count_type == "nsfw"),
+            caption_data(value, poll, thumb),
             scene="group",
         )
         markdown = await inline_image(rendered.content, value)
@@ -107,12 +100,9 @@ async def _random_picture(ctx, params) -> None:  # type: ignore[no-untyped-def]
 
     now = helpers.local_now()
     group = helpers.hit_rate_limit(groups, ctx.group_openid or "", now)
-    await helpers.update_ranking(ctx.user_id, count_type)
+    await helpers.update_ranking(ctx.user_id, "sfw")
     await ctx.send.text(await helpers.reward_text(ctx.user_id))
 
     if len(group) > helpers.LIMIT_TIMES:
-        if count_type == "sfw":
-            reminder = "迪拉熊提醒你：注意不要过度刷屏，给别人带来困扰mai~"
-        else:
-            reminder = "哼哼，迪拉熊的魅力这么大嘛，但是也要注意节制mai~"
+        reminder = "迪拉熊提醒你：注意不要过度刷屏，给别人带来困扰mai~"
         await ctx.send.text(reminder)

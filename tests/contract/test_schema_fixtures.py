@@ -184,16 +184,14 @@ def test_setting_picker_max_items() -> None:
 
 def test_gallery_caption() -> None:
     _validator("GalleryCaptionData").validate(
-        _wire(
-            gallery_picture.caption_data("abc", 3, "https://example.com/a.png", False)
-        )
+        _wire(gallery_picture.caption_data("abc", 3, "https://example.com/a.png"))
     )
 
 
 def test_gallery_caption_accepts_data_uri() -> None:
     thumb = "data:image/jpeg;base64," + "A" * 60_000
     _validator("GalleryCaptionData").validate(
-        _wire(gallery_picture.caption_data("abc", 3, thumb, False))
+        _wire(gallery_picture.caption_data("abc", 3, thumb))
     )
 
 
