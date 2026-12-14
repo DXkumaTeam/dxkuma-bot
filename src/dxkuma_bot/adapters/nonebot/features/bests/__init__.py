@@ -733,10 +733,22 @@ registry.page(
         title="成绩工具",
         parent="root.group",
         buttons=(
-            Button(action="open", label="B50 成绩", args={"page": "page.maimai.tags"}),
+            Button(
+                action="open",
+                label="B50 成绩",
+                short="B50",
+                args={"page": "page.maimai.tags"},
+            ),
             Button(action="open", label="成绩表", args={"page": "page.maimai.list"}),
-            Button(action="open", label="乐曲工具", args={"page": "page.maimai.music"}),
-            Button(action="enter", label="科技含量", enter_text="科技含量"),
+            Button(
+                action="open",
+                label="乐曲工具",
+                short="乐曲",
+                args={"page": "page.maimai.music"},
+            ),
+            Button(
+                action="enter", label="科技含量", short="科技", enter_text="科技含量"
+            ),
         ),
     )
 )
@@ -747,10 +759,22 @@ registry.page(
         parent="root.c2c",
         scenes=frozenset({Scene.C2C}),
         buttons=(
-            Button(action="open", label="B50 成绩", args={"page": "page.maimai.tags"}),
+            Button(
+                action="open",
+                label="B50 成绩",
+                short="B50",
+                args={"page": "page.maimai.tags"},
+            ),
             Button(action="open", label="成绩表", args={"page": "page.maimai.list"}),
-            Button(action="open", label="乐曲工具", args={"page": "page.maimai.music"}),
-            Button(action="enter", label="科技含量", enter_text="科技含量"),
+            Button(
+                action="open",
+                label="乐曲工具",
+                short="乐曲",
+                args={"page": "page.maimai.music"},
+            ),
+            Button(
+                action="enter", label="科技含量", short="科技", enter_text="科技含量"
+            ),
         ),
     )
 )
@@ -760,23 +784,23 @@ registry.page(
         title="B50 成绩",
         buttons=(
             Button(action="enter", label="B50", enter_text="b50 "),
-            Button(action="enter", label="动画 B50", enter_text="ani50 "),
-            Button(action="enter", label="旧版 B40", enter_text="b40 "),
-            Button(action="enter", label="拟合 B50", enter_text="fit50 "),
-            Button(action="enter", label="准度 B50", enter_text="s50 "),
-            Button(action="enter", label="星星 B50", enter_text="xx50 "),
-            Button(action="enter", label="评级 B50", enter_text="ra50 "),
+            Button(action="enter", label="动画 B50", short="动画", enter_text="ani50 "),
+            Button(action="enter", label="旧版 B40", short="B40", enter_text="b40 "),
+            Button(action="enter", label="拟合 B50", short="拟合", enter_text="fit50 "),
+            Button(action="enter", label="准度 B50", short="准度", enter_text="s50 "),
+            Button(action="enter", label="星星 B50", short="星星", enter_text="xx50 "),
+            Button(action="enter", label="评级 B50", short="评级", enter_text="ra50 "),
             Button(action="enter", label="AP50", enter_text="ap50 "),
             Button(action="enter", label="FC50", enter_text="fc50 "),
-            Button(action="enter", label="偷师 50", enter_text="cf50 "),
-            Button(action="enter", label="合作 50", enter_text="co50 "),
+            Button(action="enter", label="偷师 50", short="偷师", enter_text="cf50 "),
+            Button(action="enter", label="合作 50", short="合作", enter_text="co50 "),
             Button(
                 action="enter", label="标准差 B50", short="标准", enter_text="fd50 "
             ),
             Button(action="enter", label="全最佳", enter_text="all50 "),
-            Button(action="enter", label="理论值50", enter_text="rr50 "),
-            Button(action="enter", label="寸止 B50", enter_text="sun50 "),
-            Button(action="enter", label="锁血 B50", enter_text="suo50 "),
+            Button(action="enter", label="理论值50", short="理论", enter_text="rr50 "),
+            Button(action="enter", label="寸止 B50", short="寸止", enter_text="sun50 "),
+            Button(action="enter", label="锁血 B50", short="锁血", enter_text="suo50 "),
         ),
     )
 )
@@ -802,13 +826,15 @@ registry.page(
         id="page.maimai.music",
         title="乐曲工具",
         buttons=(
-            Button(action="enter", label="谱面信息", enter_text="chart "),
-            Button(action="enter", label="随机谱面", enter_text="rand "),
-            Button(action="enter", label="今日舞萌", enter_text="mai什么"),
-            Button(action="enter", label="单曲成绩", enter_text="rec "),
-            Button(action="enter", label="理论值表", enter_text="achv "),
+            Button(action="enter", label="谱面信息", short="谱面", enter_text="chart "),
+            Button(action="enter", label="随机谱面", short="随机", enter_text="rand "),
+            Button(
+                action="enter", label="今日舞萌", short="今日", enter_text="mai什么"
+            ),
+            Button(action="enter", label="单曲成绩", short="单曲", enter_text="rec "),
+            Button(action="enter", label="理论值表", short="理论", enter_text="achv "),
             Button(action="enter", label="点歌", enter_text="req "),
-            Button(action="enter", label="查看别名", enter_text="alias "),
+            Button(action="enter", label="查看别名", short="别名", enter_text="alias "),
         ),
     )
 )

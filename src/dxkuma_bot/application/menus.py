@@ -28,7 +28,7 @@ from dxkuma_bot.config import settings
 ROOT_PAGES = {"group": "root.group", "c2c": "root.c2c"}
 MAX_COLS = 5
 MIN_COLS = 3
-WIDTH_LIMIT = {5: 6, 4: 8, 3: 10, 2: 14, 1: 18}
+WIDTH_LIMIT = {5: 4, 4: 6, 3: 8, 2: 12, 1: 16}
 
 logger = logging.getLogger("dxkuma_bot.menus")
 

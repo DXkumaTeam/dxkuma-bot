@@ -19,7 +19,12 @@ def _register_root_pages() -> None:
             title="迪拉熊 · 主菜单",
             scenes=frozenset({Scene.GROUP}),
             buttons=(
-                Button(action="open", label="成绩工具", args={"page": "page.maimai"}),
+                Button(
+                    action="open",
+                    label="成绩工具",
+                    short="成绩",
+                    args={"page": "page.maimai"},
+                ),
                 Button(action="open", label="图库", args={"page": "page.gallery"}),
                 Button(action="open", label="机厅", args={"page": "page.queue"}),
                 Button(action="open", label="猜歌", args={"page": "page.wordle"}),
@@ -35,7 +40,12 @@ def _register_root_pages() -> None:
             title="迪拉熊 · 主菜单",
             scenes=frozenset({Scene.C2C}),
             buttons=(
-                Button(action="open", label="成绩工具", args={"page": "page.maimai"}),
+                Button(
+                    action="open",
+                    label="成绩工具",
+                    short="成绩",
+                    args={"page": "page.maimai"},
+                ),
                 Button(action="enter", label="绑定", enter_text="绑定"),
                 Button(action="open", label="设置", args={"page": "page.settings"}),
                 Button(action="open", label="信息", args={"page": "page.info"}),

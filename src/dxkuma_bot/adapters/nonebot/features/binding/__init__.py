@@ -27,9 +27,9 @@ registry.page(
         id="page.binding",
         title="玩家账号绑定",
         buttons=(
-            Button(action="enter", label="开始绑定", enter_text="绑定"),
-            Button(action="enter", label="解除绑定", enter_text="解绑"),
-            Button(action="status", label="绑定状态"),
+            Button(action="enter", label="开始绑定", short="开始", enter_text="绑定"),
+            Button(action="enter", label="解除绑定", short="解绑", enter_text="解绑"),
+            Button(action="status", label="绑定状态", short="状态"),
         ),
     )
 )

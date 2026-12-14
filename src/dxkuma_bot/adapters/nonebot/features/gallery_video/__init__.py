@@ -53,6 +53,7 @@ registry_page = MenuPage(
             kind=ButtonKind.ENTER,
             action="enter",
             label="来段视频",
+            short="视频",
             enter_text="随机迪拉熊视频",
         ),
     ),

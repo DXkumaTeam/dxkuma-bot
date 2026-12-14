@@ -358,7 +358,7 @@ def _page(page_id: str, parent: str, scene: Scene) -> MenuPage:
                 enter_text="头像",
             ),
             Button(action="toggle_rating_tj", label="定数分析开关", short="定数"),
-            Button(action="toggle_allow_other", label="代查开关"),
+            Button(action="toggle_allow_other", label="代查开关", short="代查"),
             Button(
                 action="source",
                 label="换源：落雪",

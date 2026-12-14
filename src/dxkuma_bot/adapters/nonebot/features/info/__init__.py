@@ -17,7 +17,12 @@ registry.page(
         title="信息与帮助",
         parent="root.group",
         buttons=(
-            Button(action="open", label="指令大全", args={"page": "page.help"}),
+            Button(
+                action="open",
+                label="指令大全",
+                short="指令",
+                args={"page": "page.help"},
+            ),
             Button(action="open", label="关于", args={"page": "page.about"}),
             Button(action="open", label="管理", args={"page": "page.admin"}),
         ),
@@ -30,7 +35,12 @@ registry.page(
         parent="root.c2c",
         scenes=frozenset({Scene.C2C}),
         buttons=(
-            Button(action="open", label="指令大全", args={"page": "page.help"}),
+            Button(
+                action="open",
+                label="指令大全",
+                short="指令",
+                args={"page": "page.help"},
+            ),
             Button(action="open", label="关于", args={"page": "page.about"}),
         ),
     )
@@ -46,7 +56,7 @@ registry.page(
     MenuPage(
         id="page.admin",
         title="管理",
-        buttons=(Button(action="health", label="服务健康"),),
+        buttons=(Button(action="health", label="服务健康", short="健康"),),
     )
 )
 

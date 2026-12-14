@@ -58,13 +58,25 @@ registry.page(
         parent="root.group",
         scenes=frozenset({Scene.GROUP}),
         buttons=(
-            Button(action="status", label="机厅状态"),
-            Button(action="enter", label="绑定机厅", enter_text="绑定机厅 "),
-            Button(action="enter", label="注册机厅", enter_text="注册机厅 "),
-            Button(action="enter", label="搜索机厅", enter_text="搜索机厅 "),
-            Button(action="enter", label="解绑机厅", enter_text="解绑机厅 "),
-            Button(action="enter", label="添加别名", enter_text="添加别名 "),
-            Button(action="enter", label="删除别名", enter_text="删除别名 "),
+            Button(action="status", label="机厅状态", short="状态"),
+            Button(
+                action="enter", label="绑定机厅", short="绑定", enter_text="绑定机厅 "
+            ),
+            Button(
+                action="enter", label="注册机厅", short="注册", enter_text="注册机厅 "
+            ),
+            Button(
+                action="enter", label="搜索机厅", short="搜索", enter_text="搜索机厅 "
+            ),
+            Button(
+                action="enter", label="解绑机厅", short="解绑", enter_text="解绑机厅 "
+            ),
+            Button(
+                action="enter", label="添加别名", short="添加", enter_text="添加别名 "
+            ),
+            Button(
+                action="enter", label="删除别名", short="删除", enter_text="删除别名 "
+            ),
             Button(action="count.add", label="计数+1"),
             Button(action="count.sub", label="计数-1"),
         ),

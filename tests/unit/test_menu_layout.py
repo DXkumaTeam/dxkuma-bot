@@ -60,7 +60,16 @@ def test_short_label_is_used_and_truncated() -> None:
     )
     rows = buttons_for(_ctx(), page)
     labels = [button.render_data.label for row in rows for button in row]
-    assert labels == ["标准", "随机迪拉熊", "按"]
+    assert labels == ["标准", "随机迪拉", "按"]
+
+
+def test_five_columns_allows_two_chars() -> None:
+    assert _rows(5, "长长") == [5]
+    assert _rows(5, "长长长") == [3, 2]
+
+
+def test_four_columns_allows_three_chars() -> None:
+    assert _rows(16, "长长长") == [4, 4, 4, 4]
 
 
 def test_fit_respects_display_width() -> None:
