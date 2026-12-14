@@ -52,6 +52,20 @@ async def test_media_url_returns_none_for_non_image(
     assert await media.media_url(b"plain", bot=bot) is None
 
 
+async def test_jpeg_upload_uses_allowed_suffix(monkeypatch: pytest.MonkeyPatch) -> None:
+    bot = make_bot()
+    names: list[str] = []
+
+    async def fake_upload(*, file_name: str, content_type: str, data: bytes):  # type: ignore[no-untyped-def]
+        names.append(file_name)
+        return type("R", (), {"url": "qqbot-media://j", "image_id": "i1"})()
+
+    monkeypatch.setattr(bot, "upload_media_image", fake_upload)
+    patch_empty_list(bot, monkeypatch)
+    assert await media.media_url(b"\xff\xd8\xff\xe0" + b"x", bot=bot) is not None
+    assert names[0].endswith(".jpeg")
+
+
 async def test_media_url_none_on_upload_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

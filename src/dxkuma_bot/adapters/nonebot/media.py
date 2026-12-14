@@ -27,7 +27,7 @@ _HEX = frozenset("0123456789abcdef")
 
 _SUFFIX_BY_TYPE: dict[str, str] = {
     "image/png": ".png",
-    "image/jpeg": ".jpg",
+    "image/jpeg": ".jpeg",
     "image/gif": ".gif",
     "image/webp": ".webp",
 }
