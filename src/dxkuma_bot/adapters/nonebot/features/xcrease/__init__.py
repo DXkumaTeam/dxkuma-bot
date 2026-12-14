@@ -89,8 +89,8 @@ async def _on_join(bot: Bot, event: GroupMemberAddEvent) -> None:
     if event.get_user_id() == bot.self_id:
         return
     name = await _stored_name(event.get_user_id())
-    who = f"{name}" if name else ""
-    text = f"欢迎{who}加入本群，发送“dlxhelp”和迪拉熊一起玩吧~"
+    who = f"{name}" if name else "新人"
+    text = f"## 欢迎{who}加入本群\r\n***\r\n发送`dlxhelp`和迪拉熊一起玩吧~"
     ctx = _ctx_for(bot, event)
     markdown = await _with_sticker(text, "welcome.png")
     with contextlib.suppress(NoneBotException):
@@ -102,8 +102,8 @@ async def _on_leave(bot: Bot, event: GroupMemberRemoveEvent) -> None:
     if event.get_user_id() == bot.self_id:
         return
     name = await _stored_name(event.get_user_id())
-    who = f"{name}" if name else ""
-    text = f"{who}离开了迪拉熊TAT"
+    who = f"{name}" if name else "有人"
+    text = f"## {who}离开了迪拉熊TAT"
     ctx = _ctx_for(bot, event)
     markdown = await _with_sticker(text, "bye.png")
     with contextlib.suppress(NoneBotException, RuntimeError):
@@ -115,7 +115,7 @@ async def _on_added(bot: Bot, event: GroupAddRobotEvent) -> None:
     text = (
         "你好，我是迪拉熊mai~"
         "把迪拉熊拉进来玩，想必是很喜欢迪拉熊吧，哼哼~"
-        "只需要发送“dlxhelp”，就能知道怎么和迪拉熊一起玩了mai~"
+        "只需要发送`dlxhelp`，就能知道怎么和迪拉熊一起玩了mai~"
     )
     ctx = _ctx_for(bot, event)
     markdown = await _with_sticker(text, "welcome.png")
@@ -128,7 +128,7 @@ async def _on_friend(bot: Bot, event: FriendAddEvent) -> None:
     text = (
         "你好，我是迪拉熊mai~"
         "特意私聊迪拉熊，是因为迪拉熊的魅力太大了吗，哼哼~"
-        "只需要发送“dlxhelp”，就能知道怎么和迪拉熊一起玩了mai~"
+        "只需要发送`dlxhelp`，就能知道怎么和迪拉熊一起玩了mai~"
     )
     ctx = _ctx_for(bot, event)
     markdown = await _with_sticker(text, "welcome.png")
