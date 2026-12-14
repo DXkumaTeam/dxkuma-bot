@@ -62,27 +62,6 @@ TABLES = [
     "bvid_records",
 ]
 
-SERIALS = {
-    "users": "id",
-    "bootstrap_tokens": "id",
-    "pending_bindings": "id",
-    "pending_notices": "id",
-    "gallery_messages": "id",
-    "gallery_poll": "id",
-    "arcade_aliases": "id",
-    "arcade_bindings": "id",
-    "wordle_opened_chars": "id",
-    "wordle_game_contents": "id",
-    "wordle_tips": "id",
-    "wordle_parts": "id",
-    "wordle_scores": "id",
-    "wordle_times": "id",
-    "star_actions": "id",
-    "ranking_records": "id",
-    "behavior_logs": "id",
-    "song_aliases": "id",
-}
-
 
 def normalize_dsn(url: str) -> str:
     return (
@@ -542,7 +521,13 @@ class Migration:
             self.errors.append("users 为空")
 
     async def reset_sequences(self) -> None:
-        for table, column in SERIALS.items():
+        rows = await self.target.execute(
+            text(
+                "select table_name, column_name from information_schema.columns "
+                "where table_schema = 'public' and column_default like 'nextval%'"
+            )
+        )
+        for table, column in rows.all():
             sequence = await self.target.scalar(
                 text("select pg_get_serial_sequence(:table, :column)"),
                 {"table": table, "column": column},
@@ -551,7 +536,7 @@ class Migration:
                 await self.target.execute(
                     text(
                         f"select setval('{sequence}', "
-                        f'coalesce((select max({column}) from "{table}"), 1), true)'
+                        f'coalesce((select max("{column}") from "{table}"), 1), true)'
                     )
                 )
 

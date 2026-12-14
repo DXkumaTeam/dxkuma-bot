@@ -28,6 +28,7 @@
 2. `openid_binding` 表在生产快照中不存在（旧版本未部署），脚本按缺表处理，`openid_binding.resolved=0`。
 3. `arcade_bindings` 仅 2/137 匹配：多数绑定指向已不存在的 OneBot 群号哈希，`arcade_bindings.unmatched=135`；`arcade_last_actions` 84→2。这些绑定迁移后本就无法被新机器人使用，跳过符合预期。
 4. gallery_messages 149/774：625 条属于 OneBot-only 群；其点赞行仍保留（poll 无 group 外键），不影响保留内容。
+5. **smoke 发现：`groups` 序列未回填。** 迁移用的硬编码序列清单漏了 `groups`，沙箱群首次发言时 `INSERT ... DEFAULT VALUES` 取到 id=2 撞既有主键。已改为从 `information_schema` 动态发现全部 `nextval` 列并在同一事务内回填，`staging_new` 现场已 `setval` 修复。
 
 ## 读路径抽查（未起 bot）
 
