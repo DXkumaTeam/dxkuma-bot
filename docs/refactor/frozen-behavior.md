@@ -26,7 +26,7 @@
 
 ### info
 
-- [x] `help/指令/帮助`：主菜单海报 + 场景根菜单
+- [x] `help/指令/帮助`：指令大全静态图（`resources/bot_content/cmd_list.png`）+ 场景根菜单
 - [x] `指令大全`：常用指令按钮页，超出 25 项给文本格式
 - [x] `plate/frame/icon` 与 `[cp]k`、`猜歌/开字母/kzm` 入口重定向保持
 - [x] `put_menu` 命令面板改为注册表生成，连上时注册

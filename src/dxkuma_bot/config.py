@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     port: int = 8080
     log_level: str = "INFO"
     command_start: str = "迪拉熊,dlx,/"
+    version: str = "26.49.0"
+    resources_dir: str = "resources"
 
     qq_is_sandbox: bool = False
     qq_bots_json: str = Field("[]", validation_alias="QQ_BOTS")

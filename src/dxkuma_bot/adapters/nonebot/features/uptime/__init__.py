@@ -13,7 +13,7 @@ from dxkuma_bot.config import settings
 
 from .util import format_status, get_latency_series, get_status, get_status_history
 
-STICKER = Path("resources/reactions/awkward.png")
+STICKER = Path(settings.resources_dir) / "reactions" / "awkward.png"
 SOURCE_ERROR = "（数据源出了点问题）"
 DISCLAIMER = "数据仅供参考，不代表实时网络情况"
 

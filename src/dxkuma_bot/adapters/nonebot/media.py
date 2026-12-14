@@ -107,15 +107,17 @@ async def _upload(
     if content_type is None or len(content) > MAX_MEDIA_BYTES:
         return None
     suffix = _SUFFIX_BY_TYPE[content_type]
+    file_name = f"dxk-{key}{suffix}"
     try:
         result = await bot.upload_media_image(
-            file_name=f"dxk-{key}{suffix}",
+            file_name=file_name,
             content_type=content_type,
             data=content,
         )
     except Exception:
         logger.warning("平台素材上传失败", exc_info=True)
         return None
+    logger.info("平台素材已上传 %s -> %s", file_name, result.url)
     await _evict(bot)
     _cache[cache_key] = (result.url, result.image_id)
     return _Uploaded(result.url, result.image_id)

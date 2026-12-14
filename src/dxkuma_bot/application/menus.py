@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import asyncio
+import logging
 from collections.abc import Awaitable, Callable
 
 from dxkuma_bot.adapters.http.renderer import render_client
 from dxkuma_bot.adapters.nonebot.ctx import Ctx
+from dxkuma_bot.adapters.nonebot.features.gallery_picture import helpers
 from dxkuma_bot.adapters.nonebot.send import (
     action_button,
     enter_button,
@@ -17,6 +20,8 @@ from dxkuma_bot.config import settings
 
 ROOT_PAGES = {"group": "root.group", "c2c": "root.c2c"}
 ROWS = 5
+
+logger = logging.getLogger("dxkuma_bot.menus")
 
 OpenHandler = Callable[[Ctx], Awaitable[None]]
 
@@ -103,12 +108,35 @@ async def open_page(ctx: Ctx, page_id: str) -> None:
         await hook(ctx)
 
 
+def _version_banner() -> str:
+    try:
+        major, minor, patch = settings.version.split(".")
+        letter = "Z" * (int(patch) // 26) + chr(ord("A") + int(patch) % 26)
+        return f"Ver.DX{major}.{minor}-{letter}"
+    except ValueError:
+        return f"Ver.DX{settings.version}"
+
+
 async def open_root(ctx: Ctx) -> None:
     page_id = ROOT_PAGES.get(ctx.scene)
-    if page_id:
-        await open_page(ctx, page_id)
-    else:
+    page = registry.page_by_id(page_id) if page_id else None
+    if page is None:
         await ctx.send.text("主菜单还没配置好呢~")
+        return
+    rows = buttons_for(ctx, page)
+    path = helpers.BOT_CONTENT / "cmd_list.png"
+    logger.info("open_root scene=%s path=%s exists=%s", ctx.scene, path, path.is_file())
+    try:
+        content = await asyncio.to_thread(path.read_bytes)
+        body = await inline_image(content, "指令大全")
+    except Exception:
+        logger.warning("静态帮助图发送失败", exc_info=True)
+        body = escape_markdown(page.title)
+    body += "\r\n" + _version_banner()
+    body += "\r\n点击 https://www.dxkuma.bot/ 获取更多信息mai~"
+    if ctx.display_name:
+        body += "\r\n" + escape_markdown(f"{ctx.display_name}，想做什么mai~")
+    await ctx.send.send(markdown=body, keyboard_rows=rows, at_sender=True)
 
 
 def nav_button(label: str, page_id: str) -> Button:

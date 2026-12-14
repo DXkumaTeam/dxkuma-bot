@@ -30,9 +30,10 @@ from dxkuma_bot.adapters.nonebot.send import (
 from dxkuma_bot.adapters.storage import MediaUnavailable, static_image_url
 from dxkuma_bot.config import settings
 
-RESOURCES = Path("resources")
+RESOURCES = Path(settings.resources_dir)
 GALLERY = RESOURCES / "gallery"
 SFW_DIR = GALLERY / "sfw"
+BOT_CONTENT = RESOURCES / "bot_content"
 REACTIONS = RESOURCES / "reactions"
 POKE_EMOJIS = RESOURCES / "poke_emojis"
 

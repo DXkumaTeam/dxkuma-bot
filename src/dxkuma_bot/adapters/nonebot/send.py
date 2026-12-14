@@ -75,6 +75,7 @@ async def inline_image(
     """把图片转存为平台素材并写成 Markdown 行；不可用抛 MediaUnavailable。"""
     with PILImage.open(io.BytesIO(content)) as im:
         width, height = scaled_size(*im.size)
+    logger.info("inline_image %dx%d %d bytes", width, height, len(content))
     url = await media_url(content, bot=bot)
     if url is None:
         raise MediaUnavailable

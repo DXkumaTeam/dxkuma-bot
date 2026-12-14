@@ -19,6 +19,7 @@ from dxkuma_bot.adapters.nonebot.send import (
     inline_image,
     link_button,
 )
+from dxkuma_bot.config import settings
 
 from . import ranking, repo, songs, stars
 from .parse import (
@@ -28,7 +29,7 @@ from .parse import (
     title_all_opened,
 )
 
-STICKER_DIR = Path("resources/reactions")
+STICKER_DIR = Path(settings.resources_dir) / "reactions"
 
 locks: dict[int, asyncio.Lock] = {}
 

@@ -17,7 +17,7 @@ from dxkuma_bot.adapters.nonebot.send import (
 from dxkuma_bot.application.payload import Payload
 from dxkuma_bot.config import settings
 
-STICKER_DIR = Path("resources/reactions")
+STICKER_DIR = Path(settings.resources_dir) / "reactions"
 
 
 async def send_sticker(ctx: Ctx, text: str, name: str) -> None:
