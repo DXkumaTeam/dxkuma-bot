@@ -39,6 +39,23 @@ RANK_ALIASES = r"(?:猜歌|开字母|kzm)(?:(?:排行)?榜|rank)"
 RANKTH_ALIASES = r"(?:猜歌|开字母|kzm)(?:(?:个人)?排名|th)"
 INDEX_ERROR = "提示编号要是 1-5 才行mai~"
 
+
+async def _requires_game(ctx: Ctx) -> bool:
+    if ctx.group_id is None:
+        return False
+    async with session_scope() as session:
+        return await repo.get_active(session, ctx.group_id) is not None
+
+
+for _entry_id in (
+    "wordle.end",
+    "wordle.open",
+    "wordle.tip",
+    "wordle.cover",
+    "wordle.music",
+):
+    commands.guards[_entry_id] = _requires_game
+
 registry.page(
     MenuPage(
         id=PAGE,

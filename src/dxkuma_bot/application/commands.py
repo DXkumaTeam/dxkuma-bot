@@ -13,8 +13,10 @@ from dxkuma_bot.application.registry import Entry, Scene, registry
 from dxkuma_bot.config import settings
 
 Handler = Callable[[Ctx, dict[str, str]], Awaitable[None]]
+Guard = Callable[[Ctx], Awaitable[bool]]
 
 handlers: dict[str, Handler] = {}
+guards: dict[str, Guard] = {}
 
 
 def command(entry: Entry):
@@ -107,6 +109,9 @@ async def dispatch(ctx: Ctx, text: str, *, to_me: bool = False) -> bool:
         return False
     if entry.admin and not ctx.is_admin:
         await ctx.send.text("这个按钮/指令只有管理员能用哦~")
+        return True
+    precondition = guards.get(entry.id)
+    if precondition is not None and not await precondition(ctx):
         return True
     body, _ = strip_prefix(text)
     params = registry.parse_body(entry, body)
