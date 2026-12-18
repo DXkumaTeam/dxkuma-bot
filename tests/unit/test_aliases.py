@@ -6,6 +6,7 @@ from nonebot.adapters.qq import Event
 
 from dxkuma_bot.adapters.nonebot.features import (  # noqa: F401
     binding,
+    music,
     queue,
     wordle,
 )
@@ -28,6 +29,15 @@ def test_wordle_page_aliases_do_not_shadow_rank() -> None:
     assert _intent("开字母", Scene.GROUP) == "wordle.page"
     assert _intent("kzm", Scene.GROUP) == "wordle.page"
     assert _intent("猜歌榜", Scene.GROUP) == "wordle.rank"
+
+
+def test_natural_question_aliases_require_full_match() -> None:
+    assert _intent("测试是什么歌", Scene.GROUP) == "maimai.music.chartwhat"
+    assert _intent("测试是什么歌？", Scene.GROUP) == "maimai.music.chartwhat"
+    assert _intent("测试是什么歌测试", Scene.GROUP) is None
+    assert _intent("测试是什么歌", Scene.C2C) == "maimai.music.chartwhat"
+    assert _intent("测试有什么别名", Scene.GROUP) == "maimai.music.aliaswhat"
+    assert _intent("测试有什么别名测试", Scene.GROUP) is None
 
 
 class _Event:

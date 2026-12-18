@@ -65,6 +65,7 @@ class Entry:
     params: tuple[Param, ...] = ()
     scenes: frozenset[Scene] = frozenset({Scene.GROUP, Scene.C2C})
     bypass_prefix: bool = False
+    match_full: bool = False
     admin: bool = False
     panel: bool = False
     panel_text: str = ""
@@ -170,6 +171,8 @@ class Registry:
         return body[best.end() :] if best else None
 
     def _matches(self, entry: Entry, text: str, *, prefix: str) -> bool:
+        if entry.match_full:
+            return self.parse(entry, text, prefix=prefix) is not None
         rest = self._strip_alias(entry, text, prefix=prefix)
         if rest is None:
             return False

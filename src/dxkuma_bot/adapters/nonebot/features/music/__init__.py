@@ -94,6 +94,7 @@ CHARTWHAT_ENTRY = Entry(
     title="是什么歌",
     aliases=(r"(?:)",),
     bypass_prefix=True,
+    match_full=True,
     params=(
         Param(
             "music_type",
@@ -176,6 +177,7 @@ ALIAS_WHAT_ENTRY = Entry(
     title="有什么别名",
     aliases=(r"(?:)",),
     bypass_prefix=True,
+    match_full=True,
     params=(
         Param(
             "song",
